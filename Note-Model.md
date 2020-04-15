@@ -20,10 +20,10 @@ protocol Noteable {
 
    date: TimeInterval
 
-   tag: Set<Tag>
+   tag: Set<NoteTag>
 }
 
-enum Tag {
+enum NoteTag {
    case text
    case voice
    case custom(String)
@@ -37,7 +37,7 @@ protocol ReminderProtocol {
 
    notes: String?
 
-   priority: Priority
+   priority: ReminderPriority
 
    date: TimeInterval
 
@@ -47,7 +47,7 @@ protocol ReminderProtocol {
 
    longitude: `Double?` 
 
-   tag: Set<ReminderTag>
+   tag: Set<ReminderTag>?
 
    lists: [ListProtocol]?
    
@@ -60,7 +60,7 @@ enum ReminderTag {
    case custom(String)
 }
 
-enum Priority {
+enum ReminderPriority {
    case low
    case medium
    case high
